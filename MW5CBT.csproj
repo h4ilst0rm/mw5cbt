@@ -1,0 +1,56 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net462</TargetFramework>
+    <AssemblyName>MW5.Automation</AssemblyName>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <DebugType>none</DebugType>
+    <OutDir>$(MSBuildProjectDirectory)/</OutDir>
+    <PgiSourceDir>$(Editor)/Engine/Source/Programs/AutomationTool/MW5</PgiSourceDir>
+    <EditorScriptsDir>$(Editor)/Engine/Binaries/DotNET/AutomationScripts/MW5</EditorScriptsDir>
+    <PatchedSource>obj/MW5.cs</PatchedSource>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="$(EditorScriptsDir)/AutomationUtils.Automation.dll" Private="false" />
+    <Reference Include="$(EditorScriptsDir)/DotNETUtilities.dll" Private="false" />
+    <Reference Include="$(EditorScriptsDir)/UnrealBuildTool.exe" Private="false" />
+    <Reference Include="$(EditorScriptsDir)/Facepunch.Steamworks.Win64.dll" Private="false" />
+    <Reference Include="System.Net.Http" />
+    <Compile Include="MW5CBT.cs" />
+    <Compile Include="$(PgiSourceDir)/Properties/AssemblyInfo.cs" />
+    <Compile Include="$(PatchedSource)" />
+  </ItemGroup>
+
+  <!-- Copies the editor's MW5.cs to obj/ with PGI's pak response file line routed through MW5CBT.Rewrite. -->
+  <UsingTask TaskName="ReplaceOnce" TaskFactory="RoslynCodeTaskFactory" AssemblyFile="$(MSBuildToolsPath)/Microsoft.Build.Tasks.Core.dll">
+    <ParameterGroup>
+      <Source ParameterType="System.String" Required="true" />
+      <Destination ParameterType="System.String" Required="true" />
+      <Find ParameterType="System.String" Required="true" />
+      <ReplaceWith ParameterType="System.String" Required="true" />
+    </ParameterGroup>
+    <Task>
+      <Code Type="Fragment" Language="cs"><![CDATA[
+        string Text = File.ReadAllText(Source);
+        int Count = (Text.Length - Text.Replace(Find, "").Length) / Find.Length;
+        if (Count != 1)
+        {
+          Log.LogError("MW5.cs has changed (found the line '{0}' {1} times, expected 1). This MW5CBT version does not support this editor version.", Find, Count);
+        }
+        else
+        {
+          Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(Destination)));
+          File.WriteAllText(Destination, Text.Replace(Find, ReplaceWith));
+        }
+      ]]></Code>
+    </Task>
+  </UsingTask>
+
+  <Target Name="PatchPgiSource" BeforeTargets="ResolveAssemblyReferences">
+    <Error Condition="'$(Editor)' == '' Or !Exists('$(PgiSourceDir)/MW5.cs')" Text="Set -p:Editor= to your MW5 Mod Editor folder. $(PgiSourceDir)/MW5.cs Missing." />
+    <ReplaceOnce Source="$(PgiSourceDir)/MW5.cs" Destination="$(PatchedSource)"
+                 Find="WriteAllLines(PakResponseFile, PakDirectories);"
+                 ReplaceWith="WriteAllLines(PakResponseFile, MW5CBT.Rewrite(this, PakDirectories));" />
+  </Target>
+</Project>

@@ -1,0 +1,12 @@
+*.cs      text eol=crlf
+*.csproj  text eol=crlf
+*.md      text eol=crlf
+*.json    text eol=crlf
+*.ini     text eol=crlf
+*.uplugin text eol=crlf
+*.txt     text eol=crlf
+*.uasset  binary
+*.uexp    binary
+*.umap    binary
+*.dll     binary
+*.png     binary

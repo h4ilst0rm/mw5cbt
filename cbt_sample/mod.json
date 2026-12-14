@@ -1,0 +1,18 @@
+{
+   "displayName" : "cbt_sample",
+   "version" : "1.0",
+   "buildNumber" : 1,
+   "description" : "sample mod to mod override mod",
+   "author" : "h4ilst0rm",
+   "authorURL" : "",
+   "defaultLoadOrder" : 10,
+   "gameVersion" : "1.16.76",
+   "manifest" : [
+      "/Game/Mods/YetAnotherWeapon/Content/Objects/Weapons/AutoCannon/UltraAC/Ultra79Autocannon20.uasset",
+      "/Game/Mods/YetAnotherWeaponClan/Content/Objects/Weapons/AutoCannon/CUltra/CUltra79Autocannon20.uasset",
+      "/Game/Objects/Weapons/AC20/Autocannon20.uasset"
+   ],
+   "steamPublishedFileId" : 0,
+   "steamLastSubmittedBuildNumber" : 0,
+   "steamModVisibility" : "Private"
+}

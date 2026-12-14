@@ -396,3 +396,8 @@ FodyWeavers.xsd
 
 # JetBrains Rider
 *.sln.iml
+
+## MW5 mod projects (cbt_sample/)
+Saved/
+Intermediate/
+ActiveMod.txt
