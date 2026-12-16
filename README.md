@@ -104,6 +104,9 @@ This compiles PGI's `MW5.cs` from the editor, with one line routed through [`MW5
 
 ## Quirks
 
+You can only override assets that actually exist in the target mod. You can't have new stuff that lingers in the mod->mod override folder like you can do in normal modoverrides. 
+This tool moves things to a different path after your assetregistry.bin is already made, so the mod->mod override files are only loaded by the registry of the target mod, not yours.
+
 Mod.json will list mod->mod overrides as if they were vanilla overrides with paths that do not match whats inside the built pak.
 These entries are only used to show potential conflicts between mods, and they do not affect functionality.
 
